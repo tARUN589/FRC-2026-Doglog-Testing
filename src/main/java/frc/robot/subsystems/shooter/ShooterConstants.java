@@ -13,9 +13,12 @@ import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Time;
 import frc.lib.io.MotorIOTalonFX;
+import frc.lib.io.MotorIOTalonFXSim;
+import frc.lib.sim.RollerSim;
 import frc.lib.io.MotorIOTalonFX.MotorIOTalonFXConfig;
 import frc.lib.sim.RollerSim.RollerSimConstants;
 import frc.robot.Ports;
+import frc.robot.Robot;
 
 public class ShooterConstants {
     public static final double kGearing = 1.0 / 1.0;
@@ -96,11 +99,11 @@ public class ShooterConstants {
 	}
 
     public static MotorIOTalonFX getMotorIO() {
-		//if (Robot.isReal()) {
+		if (Robot.isReal()) {
 			return new MotorIOTalonFX(getIOConfig());
-		//} else {
-			//return new MotorIOTalonFXSim(getIOConfig(), new RollerSim(getSimConstants()));
-		//}
+		} else {
+			return new MotorIOTalonFXSim(getIOConfig(), new RollerSim(getSimConstants()));
+		}
 	}
 
     public static RollerSimConstants getSimConstants() {

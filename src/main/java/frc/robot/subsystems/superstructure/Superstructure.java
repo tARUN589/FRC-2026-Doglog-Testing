@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
 
+import org.littletonrobotics.junction.Logger;
+
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
@@ -98,6 +100,13 @@ public class Superstructure extends SubsystemBase {
         updateShooterSetpoint();
         updateHoodSetpoint();
         updateHeadingSetpoint();
+
+        Logger.recordOutput("Intake Position", intakeDeploy.getPosition());
+        Logger.recordOutput("Hood Position", hood.getPosition());
+        Logger.recordOutput("Shooter Velocity", shooter.getVelocity());
+        Logger.recordOutput("Intake Setpoint", intakeDeploy.getSetpointDoubleInUnits());
+        Logger.recordOutput("Hood Setpoint", hood.getSetpointDoubleInUnits());
+        Logger.recordOutput("Shooter Setpoint", shooter.getSetpointDoubleInUnits());
     }
 
     public void warmupCmd() {

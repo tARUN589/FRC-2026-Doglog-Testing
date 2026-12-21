@@ -1,0 +1,67 @@
+{
+	"$schema": "https://doglog.studio/doglog.schema.json",
+	"robots": [
+		{
+			// Add a model, parts, and devices as the robot takes shape
+			"name": "FRC-2026-Doglog-Testing",
+			"model": "Main Assembly.glb",
+			"mount": { "z": -0.0008 },
+			"devices": {
+				"superstructure": {
+					"TalonFX-8": "SHOOTER",
+					"TalonFX-9": "SHOOTER_FOLLOWER",
+					"TalonFX-10": "HOOD",
+					"TalonFX-11": "INTAKE_DEPLOY",
+					"TalonFX-12": "INTAKE_ROLLERS",
+					"TalonFX-13": "KICKER",
+					"TalonFX-14": "CONVEYOR",
+					"TalonFX-15": "KICKER_FOLLWER",
+					"TalonFX-16": "INTAKE_ROLLERS_FOLLOWER",
+				},
+				"Drivebase": {
+					"TalonFX-0": "FrontLeftDrive",
+					"TalonFX-1": "FrontLeftSteer",
+					"TalonFX-2": "FrontRightDrive",
+					"TalonFX-3": "FrontRightSteer",
+					"TalonFX-4": "BackRightDrive",
+					"TalonFX-5": "BackRightSteer",
+					"TalonFX-6": "BackLeftDrive",
+					"TalonFX-7": "BackLeftSteer",
+					"CANcoder-0": "FrontLeftEncoder",
+					"CANcoder-1": "FrontRightEncoder",
+					"CANcoder-2": "BackRightEncoder",
+					"CANcoder-3": "BackLeftEncoder",
+					"Pigeon2-0": "Pigeon",
+				},
+			},
+			"parts": {
+				"Hood": {
+					"nodes": [
+						{
+							"name": "Root",
+							"nodes": [
+								{
+									"name": "Main_Assembly",
+									"nodes": [
+										{
+											"name": "Shooter_Complete_Assembly_<1>",
+											"id": ["MxBJ64fvCZIUWcfl9"],
+											"nodes": [{ "name": "Dynamic_Shooter_Assembly_<1>", "id": ["MPDMYC8TFq0qo5caX"] }],
+										},
+									],
+								},
+							],
+						},
+					],
+					"origin": { "x": 0.2019, "y": 0.0806, "z": 0.449 },
+					"axis": "roll",
+					"unit": "degrees",
+					"entry": "/AdvantageKit/RealOutputs/Hood Position",
+					"rest": 43.3,
+					"min": 20,
+					"max": 44.3,
+				}
+			}
+		}
+	]
+}

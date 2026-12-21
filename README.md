@@ -10,7 +10,7 @@ Code for 1002's 2026 robot, Entropy.
 
 - 6328:
   
-  Vision, Shot Calculator, Hub Shift, Battery Logger
+  Vision, Shot Calculator, Hub Shift, Battery Logger, AdvantageKit
   
 - 254:
   

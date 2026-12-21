@@ -7,6 +7,13 @@ package frc.robot;
 import java.lang.reflect.Field;
 import java.util.Optional;
 
+import org.littletonrobotics.junction.LogFileUtil;
+import org.littletonrobotics.junction.LoggedRobot;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.NT4Publisher;
+import org.littletonrobotics.junction.wpilog.WPILOGReader;
+import org.littletonrobotics.junction.wpilog.WPILOGWriter;
+
 import com.ctre.phoenix6.SignalLogger;
 
 // import edu.wpi.first.epilogue.Epilogue;
@@ -36,7 +43,7 @@ import frc.robot.energy.BatteryLogger;
 import frc.robot.subsystems.superstructure.Superstructure;
 import frc.robot.subsystems.vision.apriltag.VisionConstants;
 
-public class Robot extends TimedRobot {
+public class Robot extends LoggedRobot {
 
   private final RobotContainer mRobotContainer;
   private Command mAutonomousCommand;
@@ -55,6 +62,8 @@ public class Robot extends TimedRobot {
 
   private long disabledLoopCount = 0;
   public Robot() {
+    Logger.recordMetadata("Name", "Entropy AdvantageKit");
+
     mRobotContainer = new RobotContainer();
     // Epilogue.bind(this);
     mAutoModeSelector = new AutoModeSelector(mRobotContainer.drive, mRobotContainer.superstructure, RobotConstants.mAutoFactory);
@@ -63,11 +72,32 @@ public class Robot extends TimedRobot {
     SignalLogger.stop();
     // batteryLogger.setBatteryVoltage(batteryInputs.batteryVoltage);
     // batteryLogger.setRioCurrent(batteryInputs.rioCurrent);
+
+    switch (RobotConstants.currentMode) {
+      case REAL:
+        Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
+        Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
+        break;
+      
+      case SIM:
+        Logger.addDataReceiver(new WPILOGWriter());
+        Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
+        break;
+
+      case REPLAY:
+        setUseTiming(false); // Run as fast as possible
+        String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope (or prompt the user)
+        Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
+        Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); // Save outputs to a new log
+        break;
+    }
+
+    Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
   }
 
   @Override
   public void robotPeriodic() {
-    
+
 		LoggedTracer.reset();
 
 		try {

@@ -15,9 +15,12 @@ import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
 import frc.lib.bases.ServoMotorSubsystem.ServoHomingConfig;
 import frc.lib.io.MotorIOTalonFX;
+import frc.lib.io.MotorIOTalonFXSim;
+import frc.lib.sim.PivotSim;
 import frc.lib.io.MotorIOTalonFX.MotorIOTalonFXConfig;
 import frc.lib.sim.PivotSim.PivotSimConstants;
 import frc.robot.Ports;
+import frc.robot.Robot;
 
 public class IntakeDeployConstants {
     public static final double kGearing = (52.0 / 10.0) * (36.0 / 12.0);
@@ -82,11 +85,11 @@ public class IntakeDeployConstants {
     }
 
     public static MotorIOTalonFX getMotorIO() {
-        //if (Robot.isReal()) {
+        if (Robot.isReal()) {
             return new MotorIOTalonFX(getIOConfig());
-        // } else {
-        //     return new MotorIOTalonFXSim(getIOConfig(), new PivotSim(getSimConstants()));
-        // }
+        } else {
+            return new MotorIOTalonFXSim(getIOConfig(), new PivotSim(getSimConstants()));
+        }
     }
 
     public static PivotSimConstants getSimConstants() {
