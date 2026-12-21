@@ -5,7 +5,10 @@
 			// Add a model, parts, and devices as the robot takes shape
 			"name": "FRC-2026-Doglog-Testing",
 			"model": "Main Assembly.glb",
-			"mount": { "z": -0.0008 },
+			"mount": {
+				"z": -0.0008,
+				"yaw": 90
+			},
 			"devices": {
 				"superstructure": {
 					"TalonFX-8": "SHOOTER",
@@ -53,8 +56,8 @@
 							],
 						},
 					],
-					"origin": { "x": 0.2019, "y": 0.0806, "z": 0.449 },
-					"axis": "roll",
+					"origin": { "x": -0.0809, "y": -0.1848, "z": 0.4484 },
+					"axis": "pitch",
 					"unit": "degrees",
 					"entry": "/AdvantageKit/RealOutputs/Hood Position",
 					"rest": 43.3,

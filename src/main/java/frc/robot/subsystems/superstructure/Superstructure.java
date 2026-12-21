@@ -101,12 +101,9 @@ public class Superstructure extends SubsystemBase {
         updateHoodSetpoint();
         updateHeadingSetpoint();
 
-        Logger.recordOutput("Intake Position", intakeDeploy.getPosition());
-        Logger.recordOutput("Hood Position", hood.getPosition());
-        Logger.recordOutput("Shooter Velocity", shooter.getVelocity());
-        Logger.recordOutput("Intake Setpoint", intakeDeploy.getSetpointDoubleInUnits());
-        Logger.recordOutput("Hood Setpoint", hood.getSetpointDoubleInUnits());
-        Logger.recordOutput("Shooter Setpoint", shooter.getSetpointDoubleInUnits());
+        Logger.recordOutput("Intake Position", intakeDeploy.getPosition().in(Units.Degrees));
+        Logger.recordOutput("Hood Position", hood.getPosition().in(Units.Degrees));
+        Logger.recordOutput("Shooter Velocity", shooter.getVelocity().in(Units.RPM));
     }
 
     public void warmupCmd() {
