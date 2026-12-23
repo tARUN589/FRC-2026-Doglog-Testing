@@ -3,13 +3,10 @@ package frc.robot.subsystems.drive;
 import java.util.function.UnaryOperator;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
-import com.pathplanner.lib.config.RobotConfig;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose2d;
-
-import com.pathplanner.lib.config.RobotConfig;
 
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
@@ -168,15 +165,6 @@ public class DriveConstants {
 		SynchronousPIDF controller = new SynchronousPIDF(3.15, 0.0, 0.0);
 		controller.setMaxAbsoluteOutput(kMaxSpeed.times(0.2).in(Units.MetersPerSecond));
 		return controller;
-	}
-
-	public static RobotConfig getRobotConfig() {
-		try {
-			return RobotConfig.fromGUISettings();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		return null;
 	}
 }
 
